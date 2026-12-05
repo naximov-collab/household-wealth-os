@@ -1,0 +1,147 @@
+{
+  "asOf": "2026-09-03",
+  "source": "curated-calendar",
+  "note": "Free-tier calendar of corporate events beyond earnings. Refresh with npm run market:events. Educational, not exhaustive. Includes Demo Scout names so Events lens / Review cards light up offline.",
+  "items": [
+    {
+      "symbol": "CRWD",
+      "kind": "index-inclusion",
+      "date": "2026-09-19",
+      "title": "S&P 500 inclusion effective",
+      "detail": "Index reconstitution — watch for passive flow around the effective date."
+    },
+    {
+      "symbol": "DELL",
+      "kind": "index-inclusion",
+      "date": "2026-09-12",
+      "title": "Nasdaq-100 rebalance watch",
+      "detail": "Annual weight reset — liquidity and tracking funds may move."
+    },
+    {
+      "symbol": "GEV",
+      "kind": "spin-off",
+      "date": "2026-09-25",
+      "title": "Post-spin residual listing window",
+      "detail": "Spin-off seasoning period — float and research coverage still settling."
+    },
+    {
+      "symbol": "ARM",
+      "kind": "ipo",
+      "date": "2026-09-08",
+      "title": "IPO lock-up anniversary window",
+      "detail": "Seasoned IPO — lock-up overhang windows can move supply."
+    },
+    {
+      "symbol": "RDDT",
+      "kind": "ipo",
+      "date": "2026-09-15",
+      "title": "Recent IPO research window",
+      "detail": "Thin history — treat valuation marks as provisional."
+    },
+    {
+      "symbol": "KVUE",
+      "kind": "spin-off",
+      "date": "2026-10-01",
+      "title": "Spin-off index eligibility watch",
+      "detail": "Former parent spin — watch for index and trust adjacency adds."
+    },
+    {
+      "symbol": "PLTR",
+      "kind": "index-inclusion",
+      "date": "2026-09-22",
+      "title": "Index weight review",
+      "detail": "Large-cap index committees periodically review weight and eligibility."
+    },
+    {
+      "symbol": "MELI",
+      "kind": "guidance",
+      "date": "2026-09-10",
+      "title": "Investor day / guidance window",
+      "detail": "Scheduled capital-markets update — useful for Scout event lens, not a buy signal."
+    },
+    {
+      "symbol": "TSLA",
+      "kind": "guidance",
+      "date": "2026-09-16",
+      "title": "AI / robotaxi update window",
+      "detail": "Scheduled product or capital-markets commentary — useful context for Review, not a trade signal."
+    },
+    {
+      "symbol": "ASML",
+      "kind": "index-inclusion",
+      "date": "2026-09-18",
+      "title": "European index weight review",
+      "detail": "Large-cap European index committees periodically review weight — watch for tracking-fund flow."
+    },
+    {
+      "symbol": "AVGO",
+      "kind": "index-inclusion",
+      "date": "2026-09-14",
+      "title": "Megacap index weight watch",
+      "detail": "Post-deal megacap weight resets can move passive flow around the effective date."
+    },
+    {
+      "symbol": "ADBE",
+      "kind": "guidance",
+      "date": "2026-09-11",
+      "title": "Investor day / guidance window",
+      "detail": "Scheduled update window — study size and clearance before any reaction."
+    },
+    {
+      "symbol": "SMCI",
+      "kind": "spin-off",
+      "date": "2026-09-24",
+      "title": "Corporate structure / spin watch",
+      "detail": "Educational calendar marker for Demo Review — not a live corporate action."
+    },
+    {
+      "symbol": "SHOP",
+      "kind": "guidance",
+      "date": "2026-09-17",
+      "title": "Commerce / guidance window",
+      "detail": "Scheduled update window — useful for Scout Events, not a trade signal."
+    },
+    {
+      "symbol": "SPOT",
+      "kind": "index-inclusion",
+      "date": "2026-09-21",
+      "title": "Index weight review watch",
+      "detail": "Large-cap index committees periodically review weight — watch for tracking-fund flow."
+    },
+    {
+      "symbol": "AXON",
+      "kind": "guidance",
+      "date": "2026-09-13",
+      "title": "Investor day / guidance window",
+      "detail": "Educational calendar marker for Demo Scout — study size and clearance before any reaction."
+    },
+    {
+      "symbol": "NOVO-B.CO",
+      "kind": "guidance",
+      "date": "2026-09-20",
+      "title": "Pipeline / guidance window",
+      "detail": "Scheduled capital-markets commentary — context for Review, not a buy signal."
+    },
+    {
+      "symbol": "ITX.MC",
+      "kind": "index-inclusion",
+      "date": "2026-09-23",
+      "title": "European index weight review",
+      "detail": "STOXX / national large-cap weight reviews can move passive flow around the effective date."
+    },
+    {
+      "symbol": "RHM.DE",
+      "kind": "guidance",
+      "date": "2026-09-26",
+      "title": "Defence order / guidance window",
+      "detail": "Scheduled update window for Demo Review — educational, not a live corporate action."
+    },
+    {
+      "symbol": "ARM",
+      "kind": "guidance",
+      "date": "2026-09-09",
+      "title": "Royalty / guidance window",
+      "detail": "Complement to the IPO lock-up marker — useful for the Events lens, not advice."
+    }
+  ]
+}

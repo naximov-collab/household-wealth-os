@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+.next/
+.wrangler/
+.turbo/
+out/
+coverage/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Uploads / local data
+uploads/
+tmp/
+*.log
+
+# Live household data written by local Vite disk sync (do not commit finances)
+data/local-persist/*
+!data/local-persist/.gitkeep
+
+
+# Cloudflare
+.dev.vars
+.household-dek
+secrets.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.vapid-private.jwk

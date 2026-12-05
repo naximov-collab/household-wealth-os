@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "rules": {
+    "duplicates": "off"
+  },
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs"],
+      "ignoreDependencies": ["playwright", "vite"]
+    },
+    "packages/web": {
+      "entry": ["src/app/main.tsx", "vite.config.ts", "vitest.config.ts"],
+      "ignoreDependencies": ["xlsx"]
+    },
+    "packages/core": {
+      "ignoreDependencies": ["xlsx"]
+    }
+  }
+}

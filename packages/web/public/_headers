@@ -1,0 +1,24 @@
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  # HTML / SPA routes are household-private; hashed assets override below.
+  Cache-Control: private, max-age=0, must-revalidate
+
+# Self-hosted Inter — long browser cache.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Hashed Vite chunks — long browser cache; edge already caches Workers Assets.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# SPA shell must revalidate so deploys pick up new chunk hashes.
+/index.html
+  Cache-Control: private, max-age=0, must-revalidate

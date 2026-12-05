@@ -1,0 +1,6 @@
+# Household app — do not index or train on this host.
+User-agent: *
+Disallow: /
+
+# Content Signals: https://contentsignals.org/
+Content-Signal: search=no, ai-train=no, ai-input=no

@@ -1,0 +1,462 @@
+[
+  {
+    "symbol": "ASML",
+    "name": "ASML Holding",
+    "tags": ["semis", "europe"],
+    "growth": 0.72,
+    "quality": 0.88,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "NOVO-B.CO",
+    "name": "Novo Nordisk",
+    "tags": ["healthcare", "europe"],
+    "growth": 0.8,
+    "quality": 0.9,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "ITX.MC",
+    "name": "Inditex",
+    "tags": ["consumer", "europe"],
+    "growth": 0.45,
+    "quality": 0.78,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "RHM.DE",
+    "name": "Rheinmetall",
+    "tags": ["defence", "europe"],
+    "growth": 0.7,
+    "quality": 0.62,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "AVGO",
+    "name": "Broadcom",
+    "tags": ["semis", "ai"],
+    "growth": 0.75,
+    "quality": 0.8,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "ARM",
+    "name": "Arm Holdings",
+    "tags": ["semis", "ai"],
+    "growth": 0.68,
+    "quality": 0.7,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "SHOP",
+    "name": "Shopify",
+    "tags": ["software", "consumer"],
+    "growth": 0.65,
+    "quality": 0.6,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "MELI",
+    "name": "MercadoLibre",
+    "tags": ["consumer", "latam"],
+    "growth": 0.7,
+    "quality": 0.68,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "IITU.L",
+    "name": "iShares S&P 500 Info Tech",
+    "tags": ["etf", "tech"],
+    "growth": 0.5,
+    "quality": 0.75,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "3LNG.L",
+    "name": "Leverage Shares 3x Long Natural Gas",
+    "tags": ["leverage"],
+    "growth": 0.2,
+    "quality": 0.1,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": false
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft",
+    "tags": ["software", "ai"],
+    "growth": 0.55,
+    "quality": 0.92,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet",
+    "tags": ["software", "ai"],
+    "growth": 0.58,
+    "quality": 0.85,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon",
+    "tags": ["consumer", "cloud"],
+    "growth": 0.52,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms",
+    "tags": ["software", "ai"],
+    "growth": 0.6,
+    "quality": 0.78,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA",
+    "tags": ["semis", "ai"],
+    "growth": 0.85,
+    "quality": 0.82,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices",
+    "tags": ["semis", "ai"],
+    "growth": 0.62,
+    "quality": 0.65,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "TSM",
+    "name": "Taiwan Semiconductor",
+    "tags": ["semis", "asia"],
+    "growth": 0.68,
+    "quality": 0.88,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "LLY",
+    "name": "Eli Lilly",
+    "tags": ["healthcare", "us"],
+    "growth": 0.78,
+    "quality": 0.9,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "UNH",
+    "name": "UnitedHealth",
+    "tags": ["healthcare", "us"],
+    "growth": 0.35,
+    "quality": 0.82,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase",
+    "tags": ["financials", "us"],
+    "growth": 0.28,
+    "quality": 0.75,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "V",
+    "name": "Visa",
+    "tags": ["financials", "us"],
+    "growth": 0.42,
+    "quality": 0.88,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "MA",
+    "name": "Mastercard",
+    "tags": ["financials", "us"],
+    "growth": 0.4,
+    "quality": 0.87,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "COST",
+    "name": "Costco",
+    "tags": ["consumer", "us"],
+    "growth": 0.38,
+    "quality": 0.85,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "NFLX",
+    "name": "Netflix",
+    "tags": ["consumer", "software"],
+    "growth": 0.48,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "CRM",
+    "name": "Salesforce",
+    "tags": ["software", "us"],
+    "growth": 0.44,
+    "quality": 0.68,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "ADBE",
+    "name": "Adobe",
+    "tags": ["software", "us"],
+    "growth": 0.4,
+    "quality": 0.8,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "NOW",
+    "name": "ServiceNow",
+    "tags": ["software", "us"],
+    "growth": 0.55,
+    "quality": 0.75,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "PANW",
+    "name": "Palo Alto Networks",
+    "tags": ["software", "defence"],
+    "growth": 0.58,
+    "quality": 0.7,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "PLTR",
+    "name": "Palantir",
+    "tags": ["software", "ai", "defence"],
+    "growth": 0.72,
+    "quality": 0.55,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "SMCI",
+    "name": "Super Micro Computer",
+    "tags": ["semis", "ai"],
+    "growth": 0.65,
+    "quality": 0.45,
+    "overlapsBookCluster": true,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "RKLB",
+    "name": "Rocket Lab",
+    "tags": ["space", "us"],
+    "growth": 0.75,
+    "quality": 0.4,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "LMT",
+    "name": "Lockheed Martin",
+    "tags": ["defence", "us"],
+    "growth": 0.22,
+    "quality": 0.78,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "RTX",
+    "name": "RTX",
+    "tags": ["defence", "us"],
+    "growth": 0.25,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "SHEL.L",
+    "name": "Shell",
+    "tags": ["energy", "uk"],
+    "growth": 0.15,
+    "quality": 0.7,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "AZN.L",
+    "name": "AstraZeneca",
+    "tags": ["healthcare", "uk"],
+    "growth": 0.48,
+    "quality": 0.85,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "GSK.L",
+    "name": "GSK",
+    "tags": ["healthcare", "uk"],
+    "growth": 0.32,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "ULVR.L",
+    "name": "Unilever",
+    "tags": ["consumer", "uk"],
+    "growth": 0.18,
+    "quality": 0.75,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "REL.L",
+    "name": "RELX",
+    "tags": ["software", "uk"],
+    "growth": 0.35,
+    "quality": 0.82,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "SMT.L",
+    "name": "Scottish Mortgage",
+    "tags": ["trust", "growth"],
+    "growth": 0.55,
+    "quality": 0.78,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "EWI.L",
+    "name": "Edinburgh Worldwide",
+    "tags": ["trust", "growth"],
+    "growth": 0.52,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "VWRL.L",
+    "name": "Vanguard FTSE All-World",
+    "tags": ["etf", "global"],
+    "growth": 0.35,
+    "quality": 0.9,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "VUAG.L",
+    "name": "Vanguard S&P 500",
+    "tags": ["etf", "us"],
+    "growth": 0.38,
+    "quality": 0.9,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": false,
+    "buyable": true
+  },
+  {
+    "symbol": "7203.T",
+    "name": "Toyota",
+    "tags": ["consumer", "japan"],
+    "growth": 0.25,
+    "quality": 0.8,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "6758.T",
+    "name": "Sony",
+    "tags": ["consumer", "japan"],
+    "growth": 0.38,
+    "quality": 0.72,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "MC.PA",
+    "name": "LVMH",
+    "tags": ["consumer", "europe"],
+    "growth": 0.42,
+    "quality": 0.88,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  },
+  {
+    "symbol": "SAP.DE",
+    "name": "SAP",
+    "tags": ["software", "europe"],
+    "growth": 0.48,
+    "quality": 0.82,
+    "overlapsBookCluster": false,
+    "fillsCoverageGap": true,
+    "buyable": true
+  }
+]

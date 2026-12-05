@@ -1,0 +1,41 @@
+{
+  "name": "investment-tracker",
+  "version": "0.17.7",
+  "private": true,
+  "description": "Household Wealth OS \u2014 modular monorepo (markets, property, cashflow, plan)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test -w @investment-tracker/engine -w @investment-tracker/core -w @investment-tracker/api -w @investment-tracker/web",
+    "test:engine": "npm run test -w @investment-tracker/engine",
+    "test:core": "npm run test -w @investment-tracker/core",
+    "test:api": "npm run test -w @investment-tracker/api",
+    "test:web": "npm run test -w @investment-tracker/web",
+    "typecheck": "npm run typecheck -w @investment-tracker/engine -w @investment-tracker/core -w @investment-tracker/shared -w @investment-tracker/api -w @investment-tracker/web",
+    "check": "npm run typecheck && npm run test",
+    "lint:dead": "knip --no-progress --reporter compact",
+    "dev": "npm run dev -w @investment-tracker/web",
+    "dev:api": "npm run dev -w @investment-tracker/api",
+    "build:web": "npm run build -w @investment-tracker/web",
+    "preview:web": "npm run preview -w @investment-tracker/web",
+    "deploy:api": "npm run deploy -w @investment-tracker/api",
+    "deploy": "npm run build:web && npm run deploy -w @investment-tracker/api",
+    "universe:refresh": "node scripts/universe-refresh.mjs",
+    "scout:scores": "node scripts/scout-scores.mjs",
+    "scout:brief": "node scripts/scout-brief.mjs",
+    "scout:candle": "node scripts/scout-candle.mjs",
+    "scout:brief-backtest": "node scripts/scout-brief-backtest.mjs",
+    "scout:signal-backtest": "node scripts/scout-signal-backtest.mjs",
+    "scout:filing-backtest": "node scripts/scout-filing-backtest.mjs",
+    "edgar:frames": "node scripts/edgar-frames.mjs",
+    "edgar:13f": "node scripts/edgar-13f.mjs",
+    "edgar:insiders": "node scripts/edgar-insiders.mjs"
+  },
+  "devDependencies": {
+    "knip": "^5.88.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

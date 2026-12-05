@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "total_realized_pnl": 4020.66,
+    "total_held_cost": 18249.5,
+    "open_positions": 9,
+    "lines": 11
+  },
+  "positions": [
+    {
+      "account": "ISA",
+      "stock": "Activision Blizzard Inc",
+      "buys_qty": 10,
+      "sells_qty": 0,
+      "held_qty": 0,
+      "held_cost": 0,
+      "total_cost_in": 631.95,
+      "total_proceeds": 1546.9,
+      "realized_pnl": 914.95,
+      "trade_count": 1,
+      "warnings": []
+    },
+    {
+      "account": "ISA",
+      "stock": "Apple Inc",
+      "buys_qty": 40,
+      "sells_qty": 15,
+      "held_qty": 25,
+      "held_cost": 2382.47,
+      "total_cost_in": 3811.95,
+      "total_proceeds": 1863.05,
+      "realized_pnl": 433.57,
+      "trade_count": 2,
+      "warnings": []
+    },
+    {
+      "account": "ISA",
+      "stock": "Microsoft Corporation Com Stk USD0.00000625",
+      "buys_qty": 20,
+      "sells_qty": 5,
+      "held_qty": 15,
+      "held_cost": 2678.96,
+      "total_cost_in": 3571.95,
+      "total_proceeds": 1638.05,
+      "realized_pnl": 745.06,
+      "trade_count": 2,
+      "warnings": []
+    },
+    {
+      "account": "ISA",
+      "stock": "NatWest Group plc",
+      "buys_qty": 0,
+      "sells_qty": 800,
+      "held_qty": 0,
+      "held_cost": 0,
+      "total_cost_in": 0,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": [
+        "2026-01-26: sold 800 shares that arrived without a purchase (e.g. a ShareSave transfer); £4000.00 left out of profit and performance"
+      ]
+    },
+    {
+      "account": "ISA",
+      "stock": "NVIDIA Corp",
+      "buys_qty": 30,
+      "sells_qty": 0,
+      "held_qty": 30,
+      "held_cost": 2711.95,
+      "total_cost_in": 2711.95,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": []
+    },
+    {
+      "account": "ISA",
+      "stock": "Rolls-Royce Holdings plc Ord 20p",
+      "buys_qty": 2000,
+      "sells_qty": 1000,
+      "held_qty": 1000,
+      "held_cost": 1060.97,
+      "total_cost_in": 2121.95,
+      "total_proceeds": 2988.05,
+      "realized_pnl": 1927.08,
+      "trade_count": 2,
+      "warnings": []
+    },
+    {
+      "account": "ISA",
+      "stock": "Scottish Mortgage Investment Trust",
+      "buys_qty": 300,
+      "sells_qty": 0,
+      "held_qty": 300,
+      "held_cost": 2861.95,
+      "total_cost_in": 2861.95,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": []
+    },
+    {
+      "account": "SIPP",
+      "stock": "ASML Holding NV",
+      "buys_qty": 3,
+      "sells_qty": 0,
+      "held_qty": 3,
+      "held_cost": 2111.95,
+      "total_cost_in": 2111.95,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": []
+    },
+    {
+      "account": "SIPP",
+      "stock": "Tesla Inc",
+      "buys_qty": 10,
+      "sells_qty": 0,
+      "held_qty": 10,
+      "held_cost": 1411.95,
+      "total_cost_in": 1411.95,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": []
+    },
+    {
+      "account": "SIPP",
+      "stock": "The Magnum Ice Cream Company",
+      "buys_qty": 0,
+      "sells_qty": 0,
+      "held_qty": 13,
+      "held_cost": 157.21,
+      "total_cost_in": 157.21,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 0,
+      "warnings": []
+    },
+    {
+      "account": "SIPP",
+      "stock": "Unilever plc",
+      "buys_qty": 65,
+      "sells_qty": 0,
+      "held_qty": 57,
+      "held_cost": 2872.08,
+      "total_cost_in": 3066.95,
+      "total_proceeds": 0,
+      "realized_pnl": 0,
+      "trade_count": 1,
+      "warnings": []
+    }
+  ]
+}

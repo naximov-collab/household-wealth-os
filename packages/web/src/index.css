@@ -1,0 +1,1656 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**
+ * Wealth OS design tokens — "Ledger" theme.
+ * Airy cool-grey canvas, crisp white cards on hairlines, one teal accent,
+ * and a deep-ink navigation rail. See docs/DESIGN.md.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces — light canvas; cards separate by hairline + soft shadow */
+  --color-canvas: #f3f4f7;
+  --color-sidebar: #0b1220;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f4f7;
+  /* Text on strong fills (ink, accent, red): white in light, ink in dark. */
+  --color-on-strong: #ffffff;
+
+  /* Ink */
+  --color-ink: #0b1220;
+  --color-ink-secondary: #3b4757;
+  --color-muted: #6b7686;
+
+  /* Lines — hairlines that still read on white */
+  --color-line: rgba(11, 18, 32, 0.07);
+  --color-line-strong: rgba(11, 18, 32, 0.12);
+
+  /* Brand — teal for accent/focus; primary CTAs use ink via components */
+  --color-brand: #0f766e;
+  --color-accent: #0f766e;
+  --color-accent-soft: #d3f3ec;
+
+  /* Semantic — money green/red kept unambiguous, soft fills calmer */
+  --color-positive: #067647;
+  --color-positive-soft: #dcf5e7;
+  --color-negative: #d92d20;
+  --color-negative-soft: #fee4e2;
+  --color-warn: #b7560b;
+  --color-warn-soft: #fdefd3;
+  --color-info: #175cd3;
+  --color-info-soft: #dbe7fd;
+
+  /* Soft card washes — opt-in emphasis, never the default card */
+  --color-wash-accent: #f1fbf8;
+  --color-wash-positive: #f1fbf5;
+  --color-wash-negative: #fef4f2;
+  --color-wash-warn: #fff9ec;
+  --color-wash-info: #f2f6fe;
+  --color-wash-neutral: #f8f9fb;
+
+  /* Identity tints — avatars and owner chips; muted so money stays the hero */
+  --color-tint-1: #dbe7fd;
+  --color-tint-1-ink: #1e4fb5;
+  --color-tint-2: #e6e0fb;
+  --color-tint-2-ink: #5b3fb0;
+  --color-tint-3: #fdefd3;
+  --color-tint-3-ink: #8a4b06;
+  --color-tint-4: #d3f3ec;
+  --color-tint-4-ink: #0f5f59;
+  --color-tint-5: #fde2e8;
+  --color-tint-5-ink: #b02a4b;
+  --color-tint-6: #e0e7ff;
+  --color-tint-6-ink: #3a47a8;
+  --color-tint-7: #dcf5e7;
+  --color-tint-7-ink: #0e6b3f;
+  --color-tint-8: #fee6d3;
+  --color-tint-8-ink: #9a4a0f;
+
+  /* Legacy rail aliases (older class names) → dark rail */
+  --color-rail: #0b1220;
+  --color-rail-muted: rgba(255, 255, 255, 0.55);
+  --color-rail-hover: rgba(255, 255, 255, 0.08);
+
+  /* Type — one scale so the page title and the hero figure lead */
+  --text-page: 1.625rem;
+  --text-page-lg: 2.125rem;
+  --text-hero: 2.25rem;
+  --text-hero-lg: 3rem;
+  --text-metric-lead: 2rem;
+  --text-metric: 1.65rem;
+  --text-metric-quiet: 1.25rem;
+  --text-section: 0.9375rem;
+  --text-label: 0.6875rem;
+  --space-section: 1.25rem;
+  --space-card-gap: 0.75rem;
+
+  /* Geometry */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* Elevation — cards lift off the canvas so numbers read first */
+  --shadow-card: 0 1px 2px rgba(11, 18, 32, 0.06),
+    0 16px 36px -18px rgba(11, 18, 32, 0.28);
+  --shadow-nav-active: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+}
+
+/**
+ * Navigation rail — deep ink. Everything inside the rail keeps using the
+ * same semantic tokens, so this scope simply re-points them.
+ */
+.nav-dark {
+  --color-surface: rgba(255, 255, 255, 0.07);
+  --color-surface-muted: rgba(255, 255, 255, 0.06);
+  --color-ink: #f8fafc;
+  --color-ink-secondary: rgba(255, 255, 255, 0.74);
+  --color-muted: rgba(255, 255, 255, 0.5);
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.12);
+  --color-accent: #5eead4;
+  --color-accent-soft: rgba(94, 234, 212, 0.14);
+  --color-positive: #6ee7b7;
+  --color-positive-soft: rgba(110, 231, 183, 0.14);
+  --color-negative: #fda29b;
+  --color-negative-soft: rgba(253, 162, 155, 0.16);
+  --color-warn: #fdb022;
+  --color-warn-soft: rgba(253, 176, 34, 0.16);
+  --color-info: #93c5fd;
+  --color-info-soft: rgba(147, 197, 253, 0.14);
+  --shadow-sm: none;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    /* Prevent sideways bounce from wide tables on iOS */
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(
+        ellipse 70% 42% at 100% -12%,
+        rgba(15, 118, 110, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 55% 38% at -8% -6%,
+        rgba(79, 70, 229, 0.08),
+        transparent 50%
+      ),
+      var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(13, 148, 136, 0.12);
+    letter-spacing: -0.005em;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  /* Thin, quiet scrollbars inside cards and drawers */
+  * {
+    scrollbar-color: rgba(11, 18, 32, 0.22) transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  /*
+   * iOS Safari date/month controls have a large intrinsic min-width.
+   * Without shrinking the WebKit edit fragment, the native chrome
+   * overflows the card (Install go-live on /home-energy).
+   */
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"],
+  input[type="week"] {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="datetime-local"]::-webkit-datetime-edit,
+  input[type="month"]::-webkit-datetime-edit,
+  input[type="time"]::-webkit-datetime-edit,
+  input[type="week"]::-webkit-datetime-edit {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="datetime-local"]::-webkit-date-and-time-value,
+  input[type="month"]::-webkit-date-and-time-value {
+    text-align: left;
+    min-width: 0;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .motion-safe-only {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/**
+ * Motion kit — Beautiful UI–inspired, CSS-only (no animation framework).
+ * Prefer .motion-* utilities; respect prefers-reduced-motion above.
+ */
+@layer utilities {
+  @keyframes bu-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bu-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bu-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bu-shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes bu-dot-bounce {
+    0%,
+    80%,
+    100% {
+      transform: scale(0.65);
+      opacity: 0.4;
+    }
+    40% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes bu-orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes bu-pulse-soft {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bu-pixel-wave {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bu-status-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes bu-bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes bu-sweep-comet {
+    0% {
+      transform: translateX(-130%);
+    }
+    100% {
+      transform: translateX(380%);
+    }
+  }
+
+  .motion-sweep-comet {
+    animation: bu-sweep-comet 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .motion-fade-up {
+    animation: bu-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-fade-in {
+    animation: bu-fade-in 0.35s ease-out both;
+  }
+
+  .motion-scale-in {
+    animation: bu-scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes bu-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .motion-toast-in {
+    animation: bu-toast-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes bu-page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .motion-page-enter {
+    animation: bu-page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Headline figures settle into focus a beat after their card lands. */
+  @keyframes bu-metric-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  .motion-metric-in {
+    animation: bu-metric-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .motion-stagger > * {
+    animation: bu-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-stagger > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .motion-stagger > *:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .motion-stagger > *:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .motion-stagger > *:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .motion-stagger > *:nth-child(5) {
+    animation-delay: 180ms;
+  }
+  .motion-stagger > *:nth-child(6) {
+    animation-delay: 225ms;
+  }
+  .motion-stagger > *:nth-child(7) {
+    animation-delay: 270ms;
+  }
+  .motion-stagger > *:nth-child(8) {
+    animation-delay: 315ms;
+  }
+  .motion-stagger > *:nth-child(9) {
+    animation-delay: 360ms;
+  }
+  .motion-stagger > *:nth-child(10) {
+    animation-delay: 405ms;
+  }
+  .motion-stagger > *:nth-child(n + 11) {
+    animation-delay: 450ms;
+  }
+
+  .motion-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-muted) 0%,
+      var(--color-surface) 45%,
+      var(--color-surface-muted) 90%
+    );
+    background-size: 200% 100%;
+    animation: bu-shimmer 1.4s ease-in-out infinite;
+  }
+
+  .cf-cal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px 8px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cf-cal-toolbar-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    min-width: 0;
+  }
+
+  .cf-cal-toolbar .cf-zoom-seg,
+  .cf-cal-toolbar .cf-zoom-icon {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .cf-cal-toolbar {
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .cf-cal-toolbar .cf-month-step-label {
+      min-width: 0;
+      max-width: 5.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cf-cal-toolbar .cf-zoom-tab {
+      padding: 0 8px;
+    }
+  }
+
+  .cf-zoom-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
+    background: var(--color-surface-muted);
+  }
+
+  .cf-zoom-tab {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
+    background: transparent;
+  }
+
+  .cf-zoom-tab:hover {
+    color: var(--color-ink);
+  }
+
+  .cf-zoom-tab.is-active {
+    color: var(--color-ink);
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  .cf-zoom-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--color-ink-secondary);
+    background: var(--color-surface);
+  }
+
+  .cf-zoom-icon:hover:not(:disabled) {
+    color: var(--color-ink);
+    border-color: rgba(15, 23, 42, 0.22);
+  }
+
+  .cf-zoom-icon:disabled {
+    opacity: 0.35;
+  }
+
+  .cf-month-step {
+    align-items: center;
+    gap: 1px;
+  }
+
+  .cf-month-step-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .cf-month-step-btn:hover:not(:disabled) {
+    color: var(--color-ink);
+  }
+
+  .cf-month-step-btn:disabled {
+    opacity: 0.28;
+  }
+
+  .cf-month-step-label {
+    min-width: 4.4rem;
+    padding: 0 2px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink-secondary);
+  }
+
+  .cf-day-net {
+    display: block;
+    margin-top: 0.32rem;
+    max-width: 100%;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+
+  /* Cash after the day — tiny, top-right, only on days that moved money. */
+  .cf-day-bal {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    z-index: 1;
+    max-width: calc(100% - 1.4rem);
+    overflow: hidden;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .cf-day-bal.is-low {
+    color: var(--color-warn);
+  }
+
+  .cf-day-bal.is-negative {
+    color: var(--color-negative);
+  }
+
+  .cf-day-cell.is-heat .cf-day-bal.is-ok {
+    color: var(--color-ink-secondary);
+  }
+
+  @media (max-width: 400px) {
+    .cf-day-net {
+      font-size: 9.5px;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .cf-add-planned {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    background: transparent;
+  }
+
+  .cf-add-planned:hover {
+    background: rgba(15, 23, 42, 0.05);
+  }
+
+  .cf-range-chip {
+    height: 26px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-muted);
+    background: transparent;
+  }
+
+  .cf-range-chip:hover {
+    color: var(--color-ink);
+  }
+
+  .cf-range-chip.is-active {
+    background: var(--color-ink);
+    color: var(--color-on-strong);
+  }
+
+  .cf-kind-chip {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink-secondary);
+    background: var(--color-surface-muted);
+  }
+
+  .cf-kind-chip.is-active {
+    background: var(--color-ink);
+    color: var(--color-on-strong);
+  }
+
+  .cf-fund-plot {
+    overflow: hidden;
+  }
+
+  /* Clips stray pin text, but no radius: a rounded corner ate the top-left tick label on phones. */
+  .cf-live-plot {
+    overflow: hidden;
+  }
+
+  .cf-chart-draw,
+  .cf-live-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* Forecast line keeps its own dashes; the wrapper sweeps open left to right. */
+  .cf-live-reveal-forecast {
+    clip-path: inset(-6px 0 -6px 0);
+  }
+
+  .cf-chart-fill,
+  .cf-live-fill {
+    opacity: 1;
+  }
+
+  .cf-live-rise {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cf-chart-draw,
+    .cf-live-draw {
+      stroke-dashoffset: 1;
+      animation: cf-chart-draw 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cf-live-reveal-forecast {
+      clip-path: inset(-6px 100% -6px 0);
+      animation: cf-live-reveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+    }
+
+    .cf-chart-fill,
+    .cf-live-fill {
+      opacity: 0;
+      animation: cf-chart-fill 0.62s ease 0.16s forwards;
+    }
+
+    .cf-live-rise {
+      transform: scaleY(0);
+      animation: cf-live-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .cf-live-breath {
+      animation: cf-live-breath 6.5s ease-in-out infinite;
+    }
+
+  }
+
+  @keyframes cf-chart-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cf-live-reveal {
+    to {
+      clip-path: inset(-6px 0 -6px 0);
+    }
+  }
+
+  @keyframes cf-chart-fill {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sk-draw-in {
+    from {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sk-draw-in {
+      animation: sk-draw-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @keyframes cf-live-rise {
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes cf-live-breath {
+    0%,
+    100% {
+      opacity: 0.08;
+    }
+    50% {
+      opacity: 0.03;
+    }
+  }
+
+
+  .cf-stage {
+    position: relative;
+    overflow: visible;
+    min-width: 0;
+    min-height: 14rem;
+  }
+
+  /* The lg:max-w-[100rem] class outranks a plain main rule, so this needs
+     to win outright. Above 1800px the 1600px cap left a wide empty margin. */
+  @media (min-width: 1800px) {
+    main {
+      max-width: none !important;
+    }
+
+    /* xl:grid-cols-4 is a single class and would otherwise keep four
+       stretched months across a wide card. */
+    .cf-year-grid.grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  /* Month and day fill the screen. Year stays at the size of its months,
+     otherwise each month tile becomes a tall empty card. */
+  @media (min-width: 1800px) and (min-height: 900px) {
+    .cf-cal-fill.is-span {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 13.5rem);
+    }
+
+    .cf-cal-fill.is-span > div {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cf-cal-fill.is-span .cf-stage {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cf-cal-fill.is-span .cf-layer-static,
+    .cf-cal-fill.is-span .cf-layer-enter,
+    .cf-cal-fill.is-span .cf-layer-fade {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cf-cal-fill.is-span .cf-cal-view,
+    .cf-cal-fill.is-span .cf-cal-days,
+    .cf-cal-fill.is-span .cf-cal-days-col {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cf-cal-fill.is-span .cf-cal-split {
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cf-cal-fill.is-span .cf-month-grid {
+      flex: 1;
+      grid-auto-rows: minmax(4.25rem, 1fr);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cf-stage {
+      /* Keep the month grid and day agenda inside the card on phones. */
+      overflow-x: clip;
+    }
+  }
+
+  .cf-layer {
+    will-change: transform, opacity;
+  }
+
+  .cf-layer-static,
+  .cf-layer-enter,
+  .cf-layer-fade {
+    position: relative;
+  }
+
+  .cf-layer-exit,
+  .cf-layer-collapse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .cf-layer-enter {
+    transform-origin: 0 0;
+    transform: translate3d(var(--cf-x, 0), var(--cf-y, 0), 0)
+      scale(var(--cf-sx, 1), var(--cf-sy, 1));
+    opacity: 0.92;
+  }
+
+  .cf-layer-enter-run {
+    transform: none;
+    opacity: 1;
+    transition:
+      transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.32s ease;
+  }
+
+  .cf-layer-exit {
+    opacity: 1;
+    transform: none;
+    transform-origin: center center;
+  }
+
+  .cf-layer-exit-run {
+    opacity: 0;
+    transform: scale(0.94);
+    transition:
+      opacity 0.36s ease,
+      transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cf-layer-collapse {
+    transform-origin: 0 0;
+    transform: none;
+    opacity: 1;
+  }
+
+  .cf-layer-collapse-run {
+    transform: translate3d(var(--cf-x, 0), var(--cf-y, 0), 0)
+      scale(var(--cf-sx, 0.2), var(--cf-sy, 0.2));
+    opacity: 0.2;
+    transition:
+      transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.36s ease;
+  }
+
+  .cf-layer-fade {
+    opacity: 0;
+  }
+
+  .cf-layer-fade-run {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  .cf-mini-month {
+    border: 1px solid transparent;
+  }
+
+  .cf-mini-month:hover:not(:disabled) {
+    background: rgba(15, 23, 42, 0.03);
+  }
+
+  .cf-mini-month-focus {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.04);
+  }
+
+  .cf-mini-forecast {
+    background: rgba(107, 129, 128, 0.04);
+  }
+
+  .cf-month-grid {
+    /* minmax(0, 1fr) so nowrap day nets cannot blow the 7-col grid past the card. */
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
+  }
+
+  .cf-day-cell {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.4rem;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .cf-day-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    padding: 0.35rem 0.4rem;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  /* Phone: a 7-column grid leaves ~50px per cell — keep "−£1,415" on one line. */
+  @media (max-width: 640px) {
+    .cf-day-cell,
+    .cf-day-hit {
+      padding: 0.3rem 0.25rem;
+    }
+  }
+
+  /* The + affordance takes the corner while hovering / when selected on touch. */
+  @media (hover: hover) {
+    .cf-day-cell:hover .cf-day-bal,
+    .cf-day-cell:focus-within .cf-day-bal {
+      visibility: hidden;
+    }
+  }
+
+  @media (hover: none) {
+    .cf-day-cell.is-selected .cf-day-bal {
+      visibility: hidden;
+    }
+  }
+
+  .cf-day-cell.is-heat {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+
+  .cf-day-num {
+    color: var(--color-ink-secondary);
+  }
+
+  .cf-day-cell.is-heat .cf-day-num {
+    color: var(--color-ink);
+  }
+
+  .cf-day-tip {
+    display: none;
+  }
+
+  .cf-day-pop {
+    position: fixed;
+    z-index: 80;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0.85rem 1rem 0.95rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow:
+      0 8px 24px rgba(15, 23, 42, 0.1),
+      0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .cf-day-pop[data-placing] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    .cf-day-pop {
+      left: 12px !important;
+      right: 12px;
+      top: auto !important;
+      bottom: 12px;
+      width: auto !important;
+      max-width: none;
+      max-height: min(22rem, 70vh);
+    }
+  }
+
+  .cf-mini-day {
+    display: block;
+    border-radius: 3px;
+    line-height: 1.15;
+  }
+
+  .cf-mini-day.is-heat {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .cf-day-add {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--color-ink-secondary);
+    background: var(--color-surface);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .cf-day-cell:hover .cf-day-add,
+    .cf-day-cell:focus-within .cf-day-add {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @media (hover: none) {
+    .cf-day-cell.is-selected .cf-day-add {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cf-day-cell {
+      min-height: 3.55rem;
+    }
+  }
+
+  .cf-day-cell:hover:not(.cf-day-pad) {
+    transform: translateY(-1px);
+  }
+
+  .cf-day-cell.is-selected {
+    box-shadow:
+      inset 0 0 0 1px rgba(15, 23, 42, 0.28),
+      0 0 0 3px rgba(71, 85, 105, 0.08);
+  }
+
+  .cf-day-cell.is-today:not(.is-selected) {
+    box-shadow: inset 0 0 0 1px rgba(71, 85, 105, 0.28);
+  }
+
+  @media (hover: hover) {
+    .cf-day-cell:hover .cf-day-tip {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      z-index: 6;
+      width: max-content;
+      max-width: 12.5rem;
+      transform: translateX(-50%);
+      pointer-events: none;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      background: var(--color-surface);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .cf-day-tip-in {
+      color: #2aa47a;
+      font-weight: 600;
+    }
+
+    .cf-day-tip-out {
+      color: #e25462;
+      font-weight: 600;
+    }
+
+    .cf-day-tip-names {
+      margin-top: 0.15rem;
+      color: var(--color-muted);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cf-day-wash {
+      animation: cf-day-wash-in 0.42s ease both;
+    }
+  }
+
+  @keyframes cf-day-wash-in {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-day-cell,
+    .cf-mini-day {
+      transition: none;
+    }
+
+    .cf-day-cell:hover:not(.cf-day-pad) {
+      transform: none;
+    }
+  }
+
+  .cf-day-pad {
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .motion-card-hover {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .motion-card-hover:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-line-strong);
+    box-shadow:
+      0 2px 6px rgba(11, 18, 32, 0.05),
+      0 16px 36px -16px rgba(11, 18, 32, 0.16);
+  }
+
+  .motion-bar-fill {
+    transform-origin: left center;
+    animation: bu-bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes wo-sync-slide {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes wo-sync-dot-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .sync-chip-enter {
+    animation: wo-sync-slide 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sync-dot-ring {
+    animation: wo-sync-dot-ring 1.4s ease-out infinite;
+  }
+
+  @keyframes wo-import-ring-breathe {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    50% {
+      filter: drop-shadow(0 0 2px currentColor);
+    }
+  }
+
+  .wo-import-ring {
+    animation: wo-import-ring-breathe 1.8s ease-in-out infinite;
+  }
+
+  .wo-import-ring-arc {
+    transition: stroke-dashoffset 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wo-import-chip-run {
+    animation: wo-import-ring-breathe 1.8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hairline {
+    border-color: var(--color-line);
+  }
+
+  /*
+   * Page header: title spans the top; the meta chip and the actions share a
+   * row underneath on a phone, and split left/right from the tablet up.
+   */
+  .ui-pagehead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+  }
+
+  .ui-pagehead-title {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .ui-pagehead-meta {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /*
+   * Phone: actions take the full row so buttons wrap inside the viewport
+   * (a flex: 0 0 auto strip was wider than the screen and cropped Add account).
+   * From sm up, the grid parks actions on the right of the title.
+   */
+  .ui-pagehead-actions {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  @media (min-width: 640px) {
+    .ui-pagehead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "title actions"
+        "meta actions";
+      align-items: start;
+      row-gap: 0.5rem;
+    }
+
+    .ui-pagehead-title {
+      grid-area: title;
+    }
+
+    .ui-pagehead-meta {
+      grid-area: meta;
+    }
+
+    .ui-pagehead-actions {
+      grid-area: actions;
+      flex: 0 0 auto;
+      max-width: none;
+      justify-self: end;
+      align-self: start;
+      margin-left: 0;
+    }
+  }
+
+  /* Phone: a short filter row is one full-width segmented control. */
+  @media (max-width: 639px) {
+    .ui-seg {
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--color-surface-muted);
+      box-shadow: inset 0 0 0 1px var(--color-line);
+      overflow: hidden;
+    }
+
+    .ui-seg > :is(button, a) {
+      flex: 1 1 0%;
+      min-width: 0;
+      min-height: 2.5rem;
+      justify-content: center;
+      padding-inline: 0.5rem;
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      font-size: 13px;
+      white-space: nowrap;
+      color: var(--color-ink-secondary);
+    }
+
+    /* Labels of very different length: share the row by content, not equally. */
+    .ui-seg-auto > :is(button, a) {
+      flex: 1 1 auto;
+    }
+
+    .ui-seg > button[aria-pressed="true"],
+    .ui-seg > a[aria-current="page"] {
+      background: var(--color-ink);
+      color: var(--color-on-strong);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+}
+
+/**
+ * Fluid data tables: fill the card; long labels ellipsis; numbers never crop.
+ * Wide tables scroll horizontally inside .data-table-wrap (parent must not clip).
+ */
+@layer components {
+  .data-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  @media (max-width: 767px) {
+    .data-table-wrap {
+      margin-inline: -0.25rem;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  .data-table {
+    width: 100%;
+    min-width: 72rem;
+    table-layout: auto;
+    border-collapse: collapse;
+  }
+
+  @media (min-width: 1280px) {
+    .data-table {
+      min-width: 80rem;
+    }
+  }
+
+  .data-table th,
+  .data-table td {
+    white-space: nowrap;
+    vertical-align: middle;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .data-table th {
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  .data-table tbody tr {
+    transition: background-color 150ms ease-out;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  .data-table td.col-name,
+  .data-table th.col-name {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1280px) {
+    .data-table td.col-name,
+    .data-table th.col-name {
+      max-width: 16rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .data-table td.col-name,
+    .data-table th.col-name {
+      max-width: 9rem;
+    }
+  }
+
+  .data-table td.col-ticker,
+  .data-table th.col-ticker {
+    max-width: 9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1280px) {
+    .data-table td.col-ticker,
+    .data-table th.col-ticker {
+      max-width: 12rem;
+    }
+  }
+
+  .data-table .cell-wrap {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  .data-table .col-num {
+    white-space: nowrap;
+    min-width: 4.5rem;
+  }
+
+  .data-table .col-num-wide {
+    white-space: nowrap;
+    min-width: 5.75rem;
+  }
+}
+
+/* ── iPhone pass (2026-11) ─────────────────────────────────────────────
+ * Unlayered on purpose so these beat the utility classes they adjust.
+ */
+
+/* Phones: nothing under 12px, and the small calendar controls become real targets. */
+@media (max-width: 767.98px) {
+  :root {
+    --text-label: 0.75rem;
+  }
+
+  .text-\[9px\],
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 0.75rem;
+  }
+
+  .cf-zoom-tab {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .cf-zoom-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .cf-month-step-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .cf-add-planned {
+    min-height: 40px;
+    min-width: 40px;
+    justify-content: center;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  /* − / + zoom repeat the Year · Month · Day switch beside them. */
+  .cf-cal-toolbar .cf-zoom-icon {
+    display: none;
+  }
+
+  /* iOS zooms the page into any field under 16px on focus. 16px fields mean
+   * the viewport no longer has to forbid zoom (pinch-zoom is back). */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select:not([multiple]),
+  textarea:not([data-x]) {
+    font-size: 16px;
+  }
+}
+
+/* Touch screens: inline text links get a ~44px-tall hit area. Vertical
+ * padding on an inline box widens what you can tap without moving any text. */
+@media (max-width: 767.98px), (pointer: coarse) {
+  main a:not([class*="flex"]):not([class*="block"]):not([class*="grid"]) {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}
+
+/* ── Dark mode (follows the iPhone / OS setting) ──────────────────────────
+ * Same tokens, dark values. The rail is already dark; cards sit one step
+ * lighter than the canvas; money green/red stay distinct from status colours.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-canvas: #0b111a;
+    --color-surface: #151c27;
+    --color-surface-muted: #1c2532;
+    --color-on-strong: #0b1220;
+    --color-ink: #e9eef5;
+    --color-ink-secondary: #b9c3d0;
+    --color-muted: #8d99aa;
+    --color-line: rgba(255, 255, 255, 0.08);
+    --color-line-strong: rgba(255, 255, 255, 0.14);
+    --color-accent: #2dd4bf;
+    --color-accent-soft: rgba(45, 212, 191, 0.16);
+    --color-positive: #4ade80;
+    --color-positive-soft: rgba(74, 222, 128, 0.14);
+    --color-negative: #f87171;
+    --color-negative-soft: rgba(248, 113, 113, 0.16);
+    --color-warn: #fbbf24;
+    --color-warn-soft: rgba(251, 191, 36, 0.16);
+    --color-info: #93c5fd;
+    --color-info-soft: rgba(147, 197, 253, 0.15);
+    --color-wash-accent: rgba(45, 212, 191, 0.07);
+    --color-wash-positive: rgba(74, 222, 128, 0.06);
+    --color-wash-negative: rgba(248, 113, 113, 0.07);
+    --color-wash-warn: rgba(251, 191, 36, 0.07);
+    --color-wash-info: rgba(147, 197, 253, 0.07);
+    --color-wash-neutral: rgba(255, 255, 255, 0.03);
+    --color-tint-1: rgba(147, 197, 253, 0.16);
+    --color-tint-1-ink: #bcd6fe;
+    --color-tint-2: rgba(196, 181, 253, 0.16);
+    --color-tint-2-ink: #d6cbfe;
+    --color-tint-3: rgba(251, 191, 36, 0.16);
+    --color-tint-3-ink: #fcd58a;
+    --color-tint-4: rgba(45, 212, 191, 0.16);
+    --color-tint-4-ink: #99f0e0;
+    --color-tint-5: rgba(251, 113, 133, 0.16);
+    --color-tint-5-ink: #fdb4c2;
+    --color-tint-6: rgba(165, 180, 252, 0.16);
+    --color-tint-6-ink: #c7d0fe;
+    --color-tint-7: rgba(74, 222, 128, 0.16);
+    --color-tint-7-ink: #a7f0c4;
+    --color-tint-8: rgba(251, 146, 60, 0.16);
+    --color-tint-8-ink: #fdc69c;
+    --cf-heat-sheen-top: rgba(0, 0, 0, 0.18);
+    --cf-heat-sheen-bottom: rgba(0, 0, 0, 0.28);
+  }
+}

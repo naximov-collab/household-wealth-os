@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wealth-os",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-14",
+  // One front door only: the custom domain, which Cloudflare Access covers.
+  // workers.dev and version preview URLs are extra hostnames that would each
+  // need their own Access coverage (previews cannot be covered at all).
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "head_sampling_rate": 0.1 }
+  },
+  "routes": [
+    { "pattern": "finances.example.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wealth-os",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // One trigger, two jobs (cronJobFor in src/index.ts), weekdays UTC:
+  // 07–20 on the hour — Scout "Trend broken" check on holdings + phone notifications;
+  // 22–23 every 5 min — nightly tape refresh, a few symbols per run so each
+  // invocation stays under the free 10 ms CPU budget.
+  "triggers": {
+    "crons": ["*/5 7-20,22-23 * * 1-5"]
+  },
+  "ai": {
+    "binding": "AI",
+    // Dev only: Workers AI has no local copy, so wrangler dev calls the real one.
+    "remote": true
+  },
+  "vars": {
+    "ACCESS_AUD": "<access-aud>",
+    "ACCESS_TEAM_DOMAIN": "https://your-team.cloudflareaccess.com"
+  },
+  "access": {
+    "dev": {
+      "aud": "wealth-os-local",
+      "identity": { "email": "dev@localhost" }
+    }
+  }
+}
